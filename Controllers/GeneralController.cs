@@ -3,22 +3,22 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
 
-namespace CrawlMe
+namespace CrawlMe.Controllers
 {
-    public class Function1
+    public class GeneralController
     {
-        private readonly ILogger<Function1> _logger;
+        private readonly ILogger<GeneralController> _logger;
 
-        public Function1(ILogger<Function1> logger)
+        public GeneralController(ILogger<GeneralController> logger)
         {
             _logger = logger;
         }
 
-        [Function("Function1")]
+        [Function("GeneralController")]
         public IActionResult Run([HttpTrigger(AuthorizationLevel.Function, "get", "post")] HttpRequest req)
         {
             _logger.LogInformation("C# HTTP trigger function processed a request.");
-            return new OkObjectResult("Welcome to Azure Functions!");
+            return new OkObjectResult("Welcome to GeneralController Azure Functions!");
         }
     }
 }
