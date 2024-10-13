@@ -14,14 +14,17 @@ var host = new HostBuilder()
     {
         services.AddApplicationInsightsTelemetryWorkerService();
         services.ConfigureFunctionsApplicationInsights();
+
         services.AddAutoMapper(typeof(Program));
+
+        services.AddSingleton<AppSetting>();
         services.AddSingleton(builder =>
         {
-            var connectionString = Environment.GetEnvironmentVariable("ConnectionString");
-            return new TableServiceClient(connectionString);
+            var appSetting = builder.GetRequiredService<AppSetting>();
+            return new TableServiceClient(appSetting.ConnectionString);
         });
-
         services.AddHostedService<TableInitializer>();
+
         services.AddScoped<IUserServices, UserServices>();
 
 
