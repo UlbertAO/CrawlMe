@@ -5,6 +5,6 @@ namespace CrawlMe.Services.IServices
 {
     public interface IGeneralService
     {
-        Task<BaseResponse<string>> GetPageContent(GeneralQueryParams generalQueryParams);
+        Task<BaseResponse<object>> GeneralManager(GeneralQueryParams generalQueryParams);
     }
 }

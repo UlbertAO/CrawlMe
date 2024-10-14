@@ -26,7 +26,7 @@ namespace CrawlMe.Controllers
             var queryParams = JsonConvert.SerializeObject(req.Query.ToDictionary(q => q.Key, q => q.Value.ToString()));
             var generalQueryParams = JsonConvert.DeserializeObject<GeneralQueryParams>(queryParams);
 
-            var response = await _generalService.GetPageContent(generalQueryParams);
+            var response = await _generalService.GeneralManager(generalQueryParams);
             if (response.Data == null)
             {
                 return new BadRequestObjectResult(response);
